@@ -14,26 +14,74 @@ quer comandos que guiem a implementação do começo ao fim, no espírito do
 
 ### O que já está decidido
 
+- **A disciplina é o app (2026-11-28):** cada aluno constrói um app parecido com o Passaporte e precisa saber explicar os
+  indicadores do checklist da disciplina (`utf-disciplinas/angular`, 33 IDs; a defesa usa as quatro perguntas de cada ID
+  e o "E se eu tirar?"). Não há segunda parte com o UTF-SDD.
+- **O objetivo de aprendizagem (palavras do professor, 2026-11-28):** aprender os conceitos para falar com a IA num nível
+  mais alto e saber o que pedir ("quero interpolação", "quero um service", "quero autenticação com JWT"), em vez de pedir
+  uma funcionalidade e deixar a IA fazer do jeito dela. O risco que isso evita: um app que o aluno não sabe explicar nem
+  entender, ou que fica ruim, e uma IA que troca sozinha o mecanismo (outra forma de autenticação, outro tipo de
+  formulário).
+- **Quem escreve o código é a IA, dirigida pelo aluno com os conceitos.** O aluno escreve o pedido; a IA implementa só o
+  que foi pedido; o aluno explica o que saiu.
 - **Um repositório-modelo no GitHub** ("Use this template"), independente do UTF-SDD. Nome provisório:
   `utfpr-gp/volta-ao-mundo-tutor`. O livro ganha uma página apontando para ele.
 - **Do UTF-SDD, copiar (sem depender dele):** o miolo dos comandos e agentes em `.agents/`, com cascas para Claude Code,
   Cursor, Antigravity e OpenCode; o tutor sem poder de escrita; o simulado oral (`prova`).
 - **Do UTF-SDD, deixar de fora:** PRD, backlog, jornadas, design e arquitetura. O livro já decidiu tudo isso.
-- **O UTF-SDD continua útil** se a disciplina tiver uma segunda parte com um produto próprio de cada aluno, depois do app
-  guiado.
 
-### O formato de cada módulo (do tutor do Angular)
+### O ciclo de cada módulo: pedido por conceitos
 
-O prompt do tutor do Angular é aberto (MIT, `angular/angular-cli`, arquivo
-`packages/angular/cli/src/commands/mcp/resources/ai-tutor.md`). O ciclo dele, adaptado:
+Um módulo por capítulo (a partir do 5; os quatro primeiros são leitura). Do
+[tutor do Angular](https://angular.dev/ai/ai-tutor) (prompt aberto, MIT, em `angular/angular-cli`,
+`packages/angular/cli/src/commands/mcp/resources/ai-tutor.md`) vem a ideia de explicar, mostrar um exemplo genérico e
+descrever o exercício pelo destino. A diferença é que aqui o aluno não digita o código: ele **escreve o pedido**.
 
-1. **Conceito:** o porquê e o quê, com o link do capítulo do livro para ler antes.
-2. **Exemplo genérico:** nunca o código do projeto do aluno.
-3. **Exercício pelo destino:** "objetivo" e "o que você deve ver na tela", sem passo a passo.
-4. **A IA espera.** Dica só quando pedida; pedida de novo, vira o passo a passo.
-5. **Conferência:** testes do módulo e leitura do código pela IA, que explica o que viu.
+1. **Ler o capítulo** do livro (o tutor manda o link) e o conceito explicado pelo tutor, com um exemplo genérico, nunca o
+   código do app do aluno.
+2. **O objetivo do módulo, pelo destino:** o que deve aparecer na tela, sem passo a passo.
+3. **O aluno escreve o pedido** à IA, com os conceitos do módulo ("a lista de livros num signal, mostrada com `@for` e
+   `track` pelo id").
+4. **O tutor confere o pedido antes de qualquer código.** Se faltar conceito ("faz a lista"), ele não implementa: pergunta
+   de volta ("de onde vêm os livros? como o Angular sabe qual item é qual ao atualizar?"), sem dar a resposta. Dica só
+   quando pedida.
+5. **A IA implementa exatamente o pedido**, seguindo a constituição (abaixo).
+6. **Conferência:** testes do módulo, a checagem dos conceitos no código e a leitura do diff pelo tutor, que explica o que
+   saiu, arquivo por arquivo.
+7. **As quatro perguntas** de cada indicador do módulo, no simulado (`/vm-prova`).
 
-A IA não escreve o código do aluno. A exceção é "pular", que mostra o código, aplica só com confirmação e fica registrada.
+### A constituição: a IA não escolhe sozinha
+
+Um arquivo de regras (como o `utf-rules.md` do UTF-SDD) que vale para todo pedido:
+
+- Implementar só o que foi pedido, com os conceitos que foram pedidos.
+- Seguir o que o checklist exige, sem trocar: formulário é Reactive Forms (ID24), e não Signal Forms; autenticação é a do
+  Supabase Auth, com o JWT (ID21), e não outra; service com `inject()` (ID15); e assim por diante, numa tabela no próprio
+  arquivo.
+- Se o pedido deixar uma decisão em aberto, **perguntar**, e não decidir. Se achar que há um caminho melhor, dizer, e não
+  fazer.
+- Nunca adicionar biblioteca, mecanismo ou padrão que não foi pedido.
+
+### Carimbos que validam conceitos
+
+O carimbo do site (o desafio, guardado só no navegador) é autoavaliação: serve para estudar, mas não prova nada. Para a
+disciplina, o carimbo de cada indicador fica **no repositório do aluno** e só sai com três provas:
+
+1. **O conceito presente no código**, conferido por teste ou por checagem automática (o `@for` tem `track`; o service é
+   pedido com `inject()` em duas telas que não são pai e filho; o formulário tem `Validators` e o botão desligado).
+2. **O pedido** que o aluno escreveu, registrado (mostra que o conceito veio dele, e não da IA).
+3. **As quatro perguntas** respondidas no simulado do tutor: o conceito, a motivação, a anatomia e o "E se eu tirar?".
+
+Tudo vai para `tutor/carimbos.md`, com os links de cada ID, no mesmo formato do mapa da Entrega 2. O workflow do GitHub
+Actions confere os itens 1 e 2 a cada push; o professor confere o 3 na defesa.
+
+### O checklist e os capítulos
+
+- O repositório-modelo traz a tabela **ID → capítulo do livro → módulo → como conferir no código**. Ela fica no
+  repositório, e não no site: o site não cita disciplina nem checklist (regra 5 do `AGENTS.md`).
+- O professor está aberto a mudar o checklist para contemplar os dois frameworks (seção 2). Proposta: cada ID passa a ter
+  também "o pedido" (os conceitos que o aluno deve saber nomear) e "a prova no código". Assim, o mesmo ID vale para
+  Angular e para React, com o pedido e a prova de cada livro.
 
 ### Lapidar o escopo: o app do aluno parecido com o Passaporte
 
@@ -70,30 +118,31 @@ parecido com o Passaporte, para que cada capítulo do livro valha para o app del
 
 | Comando | O que faz |
 | --- | --- |
-| `/vm-comecar` | Lapida o escopo, escolhe o nível e confere o ambiente |
-| `/vm-modulo [n]` | Apresenta o próximo módulo (ou o de número `n`) |
-| `/vm-dica` | Uma dica; repetido, vira o passo a passo |
-| `/vm-conferir` | Roda os testes do módulo, lê o código e explica o que viu |
-| `/vm-onde` | Mostra o mapa do progresso |
+| `/vm-comecar` | Lapida o escopo, confere o ambiente e cria o `tutor/escopo.md` |
+| `/vm-modulo [n]` | Apresenta o próximo módulo (ou o de número `n`): conceito, exemplo genérico e objetivo |
+| `/vm-pedido` | Recebe o pedido do aluno, confere os conceitos e, se estiver completo, manda implementar |
+| `/vm-dica` | Uma dica para o pedido (nunca o pedido pronto) |
+| `/vm-conferir` | Roda os testes e a checagem de conceitos do módulo, e explica o diff |
 | `/vm-explicar <arquivo ou conceito>` | Explica, sem escrever nada |
-| `/vm-pular` | Aplica o módulo com confirmação e registra |
-| `/vm-prova` | Simulado oral sobre o código do aluno, para a defesa |
+| `/vm-onde` | Mostra o mapa dos módulos e dos carimbos |
+| `/vm-prova [ID]` | Simulado das quatro perguntas, por indicador |
 
 ### Conferência e registro
 
-- **Testes de conferência por módulo** (`npm run conferir -- 9`) e build. A IA explica; os testes decidem. A avaliação fica
-  reprodutível, o que o tutor do Angular não tem.
-- **Um workflow do GitHub Actions** roda os testes a cada push: o professor acompanha a turma pelos checks.
-- **Um commit por módulo** (`módulo 9: signals`) e o `tutor/progresso.md` com as dicas pedidas e os módulos pulados.
+- **Testes e checagens de conceito por módulo** (`npm run conferir -- 9`) e o build. A IA explica; os testes decidem. A
+  avaliação fica reprodutível, o que o tutor do Angular não tem.
+- **Um workflow do GitHub Actions** roda tudo a cada push: o professor acompanha a turma pelos checks.
+- **Um commit por módulo** (`módulo 9: signals`), com o pedido do aluno no corpo do commit, e o `tutor/progresso.md` com
+  as dicas pedidas.
 
 ### O que falta decidir
 
 1. Todos fazem o Passaporte, ou cada um escolhe um tema (proposta: tema à escolha, sempre lapidado para ficar parecido
    com o Passaporte).
-2. Quem escreve o código (proposta: o aluno; a IA só aplica quando ele pede para pular).
-3. Só o app guiado no semestre, ou o app guiado e depois um projeto próprio com o UTF-SDD.
-4. Angular só, ou o miolo já neutro para receber o livro de React (seção 2).
-5. Quais ferramentas a turma vai usar (as quatro do UTF-SDD, ou menos).
+2. Angular só, ou o miolo já neutro para receber o livro de React (seção 2).
+3. Quais ferramentas a turma vai usar (as quatro do UTF-SDD, ou menos).
+4. Como o checklist muda: só a coluna "o pedido" e "a prova no código", ou uma revisão dos 33 IDs para os dois frameworks.
+5. Quanto da conferência entra na nota: o carimbo no repositório substitui o mapa da entrega, ou se soma a ele.
 
 ## 2. Um livro de React na mesma plataforma
 
@@ -118,6 +167,12 @@ dois livros.
   catálogo. O capítulo de IA pode apresentar o servidor MCP do Angular CLI, o AI Tutor do Angular e o tutor da seção 1.
 - **A largura em 375 px:** o `ESTADO.md` ainda lista a dica do `<vm-term>` alargando 17 capítulos, mas a correção entrou
   com o PR #37, e os capítulos 48 a 50 mediram 375 px. Medir de novo todos os capítulos e tirar o item do `ESTADO.md`.
+
+- **Uma caixa "Como pedir à IA" em cada capítulo** (veio da seção 1): o vocabulário do capítulo e um pedido vago ao lado
+  de um pedido bom (por exemplo, "faz o login" contra "login com e-mail e senha no Supabase Auth, a sessão num signal, e um
+  guard que espera a sessão antes de decidir"). O desafio ganha uma pergunta do tipo "qual destes pedidos leva ao que você
+  quer?". Vale para qualquer leitor, sem citar a disciplina. Um componente novo, `<vm-ask-ai>`, e uma revisão dos 50
+  capítulos.
 
 ## 4. O back-end
 
