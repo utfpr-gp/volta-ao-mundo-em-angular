@@ -3,7 +3,7 @@
 > As ideias discutidas com o professor que ainda não viraram trabalho. Cada uma diz de onde veio, o que já se decidiu e o
 > que falta decidir. Quando uma proposta for aprovada, ela sai daqui e vira um plano próprio (como o
 > [plano-react.md](plano-react.md)) ou entra direto no [ESTADO.md](../ESTADO.md).
-> Última atualização: 2026-11-28.
+> Última atualização: 2026-11-28 (respostas do professor às decisões do tutor).
 
 ## 1. Um repositório-modelo com tutor de IA para a disciplina
 
@@ -29,6 +29,15 @@ quer comandos que guiem a implementação do começo ao fim, no espírito do
 - **Do UTF-SDD, copiar (sem depender dele):** o miolo dos comandos e agentes em `.agents/`, com cascas para Claude Code,
   Cursor, Antigravity e OpenCode; o tutor sem poder de escrita; o simulado oral (`prova`).
 - **Do UTF-SDD, deixar de fora:** PRD, backlog, jornadas, design e arquitetura. O livro já decidiu tudo isso.
+
+- **O escopo é praticamente o Passaporte (2026-11-28).** O aluno escolhe o tema, mas o método poda: o que estiver a
+  mais ou diferente do que o livro explica sai. Sem funcionalidades extras, para o livro valer capítulo a capítulo e não
+  complicar.
+- **Só Angular por enquanto (2026-11-28).** Se o livro de React vier, ele será separado; o tutor foca no livro de Angular.
+- **Cinco ferramentas (2026-11-28):** a turma usa Claude Code, Codex, Antigravity, OpenCode e Cursor. O miolo fica em
+  `.agents/`, com uma casca para cada uma. A conferir antes de montar: onde o Codex lê comandos personalizados no projeto
+  (ele lê o `AGENTS.md`; os prompts personalizados que conheço ficam na pasta do usuário, e não do projeto) e como cada
+  uma tira a ferramenta de escrita do tutor.
 
 ### O ciclo de cada módulo: pedido por conceitos
 
@@ -86,7 +95,10 @@ Actions confere os itens 1 e 2 a cada push; o professor confere o 3 na defesa.
 ### Lapidar o escopo: o app do aluno parecido com o Passaporte
 
 **Ideia do professor:** o próprio repositório ajuda o aluno a escolher e afinar o tema, sempre sugerindo algo bem
-parecido com o Passaporte, para que cada capítulo do livro valha para o app dele.
+parecido com o Passaporte, para que cada capítulo do livro valha para o app dele. **Decidido (2026-11-28):** o tema
+tem de ser praticamente igual ao Passaporte; o `/vm-comecar` poda tudo o que estiver a mais ou diferente do que o livro
+explica (uma peça a mais, como pagamento ou chat, sai; uma peça diferente, como mapa no lugar de lista, volta para o
+formato do livro).
 
 - O primeiro comando (`/vm-comecar`) conduz uma conversa curta: o aluno traz uma ideia ou escolhe uma sugestão, e o tutor
   confere se ela tem as mesmas peças do Passaporte. Se tiver peça demais ou de menos, o tutor propõe o ajuste.
@@ -135,18 +147,34 @@ parecido com o Passaporte, para que cada capítulo do livro valha para o app del
 - **Um commit por módulo** (`módulo 9: signals`), com o pedido do aluno no corpo do commit, e o `tutor/progresso.md` com
   as dicas pedidas.
 
+### O carimbo no repositório e a nota: três desenhos
+
+O professor pediu mais detalhes antes de decidir (2026-11-28). Hoje, na Entrega 2, cada equipe marca o ID no
+`docs/checklist.md`, monta à mão o mapa com o link do código de cada ID e defende no vídeo as quatro perguntas.
+
+| | A. O carimbo substitui o mapa | B. O carimbo se soma ao mapa | C. O carimbo vira o mapa e o portão da defesa |
+| --- | --- | --- | --- |
+| O que o aluno faz | Só junta carimbos; não monta mapa | Junta carimbos e monta o mapa | Junta carimbos; o mapa sai sozinho do `tutor/carimbos.md` |
+| O que dá a nota | As três provas do carimbo | O mapa e o vídeo, como hoje; o carimbo é extra | O vídeo, como hoje, só dos IDs com carimbo |
+| O que o professor confere | Os checks do GitHub e o simulado registrado | Tudo de hoje, mais os carimbos | Os checks (quais IDs podem ser defendidos) e o vídeo |
+| A favor | Menos trabalho para todos | Nada muda na avaliação de hoje | O trabalho manual some, e a nota continua no que só o aluno faz: explicar |
+| Contra | O simulado é feito com a IA, e a IA pode ser contornada (o aluno pede para ela responder) | Trabalho dobrado; o carimbo vira burocracia | Precisa das checagens automáticas de todos os IDs antes do semestre |
+
+**Recomendação: C.** As provas automáticas (o conceito no código e o pedido registrado) servem de portão: um ID só pode
+ser defendido se o carimbo dele estiver verde. A nota continua na explicação do aluno, que a IA não faz por ele. O
+simulado das quatro perguntas fica como treino, e não como nota. Antes de decidir: o checklist vai ser revisto, e cada ID
+revisto precisa dizer como se prova no código, ou não tem como virar carimbo.
+
 ### O que falta decidir
 
-1. Todos fazem o Passaporte, ou cada um escolhe um tema (proposta: tema à escolha, sempre lapidado para ficar parecido
-   com o Passaporte).
-2. Angular só, ou o miolo já neutro para receber o livro de React (seção 2).
-3. Quais ferramentas a turma vai usar (as quatro do UTF-SDD, ou menos).
-4. Como o checklist muda: só a coluna "o pedido" e "a prova no código", ou uma revisão dos 33 IDs para os dois frameworks.
-5. Quanto da conferência entra na nota: o carimbo no repositório substitui o mapa da entrega, ou se soma a ele.
+1. A revisão do checklist (o professor vai rever; sem resposta por ora). Ela decide também se cada ID ganha "o pedido" e
+   "a prova no código".
+2. O carimbo e a nota: os desenhos A, B e C acima.
 
 ## 2. Um livro de React na mesma plataforma
 
-**De onde veio (2026-11-26):** dar à turma a escolha entre Angular e React. A spec completa está em
+**De onde veio (2026-11-26):** dar à turma a escolha entre Angular e React. **Em 2026-11-28:** ainda em aberto se
+haverá dois livros separados; por ora, o foco é o livro de Angular. A spec completa está em
 [plano-react.md](plano-react.md): dois livros, um tronco comum de 13 capítulos, o React com o React Router em modo
 framework, a tabela dos 50 capítulos e seis decisões em aberto (seção 9 da spec). O modelo de PR já foi ajustado para os
 dois livros.
