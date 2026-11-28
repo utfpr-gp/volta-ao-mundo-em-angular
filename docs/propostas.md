@@ -160,7 +160,9 @@ O professor pediu mais detalhes antes de decidir (2026-11-28). Hoje, na Entrega 
 | A favor | Menos trabalho para todos | Nada muda na avaliação de hoje | O trabalho manual some, e a nota continua no que só o aluno faz: explicar |
 | Contra | O simulado é feito com a IA, e a IA pode ser contornada (o aluno pede para ela responder) | Trabalho dobrado; o carimbo vira burocracia | Precisa das checagens automáticas de todos os IDs antes do semestre |
 
-**Recomendação: C.** As provas automáticas (o conceito no código e o pedido registrado) servem de portão: um ID só pode
+**Decidido (2026-11-28): C.** O professor escolheu o desenho C e manteve as **três entregas de hoje, cada uma com o seu
+vídeo** explicando os IDs. Os vídeos continuam sendo o centro da avaliação; o carimbo verde é a condição para um ID
+entrar no vídeo. Como era a recomendação: as provas automáticas (o conceito no código e o pedido registrado) servem de portão: um ID só pode
 ser defendido se o carimbo dele estiver verde. A nota continua na explicação do aluno, que a IA não faz por ele. O
 simulado das quatro perguntas fica como treino, e não como nota. Antes de decidir: o checklist vai ser revisto, e cada ID
 revisto precisa dizer como se prova no código, ou não tem como virar carimbo.
@@ -169,7 +171,9 @@ revisto precisa dizer como se prova no código, ou não tem como virar carimbo.
 
 1. A revisão do checklist (o professor vai rever; sem resposta por ora). Ela decide também se cada ID ganha "o pedido" e
    "a prova no código".
-2. O carimbo e a nota: os desenhos A, B e C acima.
+2. Quais IDs cabem em cada uma das três entregas, no formato novo (hoje: E1 com 1, 2, 26, 29, 30 e 31; E2 com 19 IDs;
+   E3 com 3, 19, 21, 22, 23, 27, 28 e 32). Depende da revisão do checklist e de como os módulos do tutor se distribuem
+   pelo semestre.
 
 ## 2. Um livro de React na mesma plataforma
 
